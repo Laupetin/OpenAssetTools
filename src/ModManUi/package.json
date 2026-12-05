@@ -21,14 +21,14 @@
     "primevue": "4.5.5",
     "three": "0.187.0",
     "vue": "3.5.46",
-    "vue-router": "5.5.1"
+    "vue-router": "5.6.0"
   },
   "devDependencies": {
     "@tsconfig/node24": "24.0.6",
     "@types/jsdom": "30.0.0",
-    "@types/node": "26.6.7",
+    "@types/node": "26.6.11",
     "@types/three": "0.187.0",
-    "@vitejs/plugin-vue": "6.0.11",
+    "@vitejs/plugin-vue": "6.1.0",
     "@vitest/eslint-plugin": "1.6.28",
     "@vue/eslint-config-prettier": "10.2.0",
     "@vue/eslint-config-typescript": "14.9.0",
@@ -36,17 +36,17 @@
     "@vue/tsconfig": "0.9.1",
     "@webwindowed/vite-plugin-cpp-header": "1.1.0",
     "@webwindowed/web-api": "1.0.0",
-    "eslint": "10.15.0",
-    "eslint-plugin-vue": "10.12.1",
+    "eslint": "10.16.0",
+    "eslint-plugin-vue": "10.13.0",
     "jiti": "2.7.0",
     "jsdom": "31.0.1",
     "npm-run-all2": "9.1.0",
     "prettier": "3.10.1",
     "sass": "1.108.2",
     "typescript": "7.0.2",
-    "vite": "8.3.8",
+    "vite": "8.4.0",
     "vite-plugin-vue-devtools": "8.2.1",
-    "vitest": "5.1.1",
+    "vitest": "5.1.2",
     "vue-tsc": "3.3.14"
   }
 }
