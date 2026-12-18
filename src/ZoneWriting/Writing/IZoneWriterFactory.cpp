@@ -7,6 +7,7 @@
 #include "Game/T4/ZoneWriterFactoryT4.h"
 #include "Game/T5/ZoneWriterFactoryT5.h"
 #include "Game/T6/ZoneWriterFactoryT6.h"
+#include "Game/T7/ZoneWriterFactoryT7.h"
 
 #include <cassert>
 
@@ -20,6 +21,7 @@ const IZoneWriterFactory* IZoneWriterFactory::GetZoneWriterFactoryForGame(GameId
         new T4::ZoneWriterFactory(),
         new T5::ZoneWriterFactory(),
         new T6::ZoneWriterFactory(),
+        new T7::ZoneWriterFactory(),
     };
     static_assert(std::extent_v<decltype(zoneCreators)> == static_cast<unsigned>(GameId::COUNT));
 

@@ -1,0 +1,47 @@
+// =========================================
+// XModelMesh
+// =========================================
+use XModelMesh;
+set reusable surfs;
+set reusable shared;
+set block XFILE_BLOCK_TEMP;
+set string name;
+set allocalign shared 16;
+set count surfs numSurfs;
+set allocalign surfs 16;
+reorder:
+    name
+    shared
+    surfs;
+
+// XSurface
+use XSurface;
+set reusable vertList;
+set reusable shared;
+set allocalign shared 16;
+set count vertList vertListCount;
+set condition name never;
+
+// XSurfaceShared
+use XSurfaceShared;
+set reusable data;
+set condition data !(flags & 1);
+set block data XFILE_BLOCK_PHYSICAL;
+set count data dataSize;
+set allocalign data 256;
+set condition vbPos never;
+set condition vbVerts never;
+set condition vbSkinWeights never;
+set condition ibIndices never;
+
+// XSurfaceCollisionTree
+use XSurfaceCollisionTree;
+set reusable nodes;
+set reusable leafs;
+set count nodes nodeCount;
+set allocalign nodes 16;
+set count leafs leafCount;
+
+// XRigidVertList
+use XRigidVertList;
+set reusable collisionTree;

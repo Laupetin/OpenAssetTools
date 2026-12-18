@@ -1,10 +1,10 @@
-#options GAME (IW3, IW4, IW5, QOS, T4, T5, T6)
+#options GAME (IW3, IW4, IW5, QOS, T4, T5, T6, T7)
 
 #filename "Game/" + GAME + "/Image/ImageDumper" + GAME + ".cpp"
 
 #set DUMPER_HEADER "\"ImageDumper" + GAME + ".h\""
 
-#set CONVERTER_HEADER "\"ImageToCommonConverter" + GAME + ".h\""
+#set CONVERTER_HEADER "\"Game/" + GAME + "/Image/ImageToCommonConverter" + GAME + ".h\""
 
 #if GAME == "IW3"
 #define FEATURE_IW3
@@ -34,6 +34,9 @@
 #define FEATURE_T6
 #define DX11
 #define IWI27
+#elif GAME == "T7"
+#define FEATURE_T7
+#define DX11
 #endif
 
 // This file was templated.
@@ -87,11 +90,16 @@ namespace image
         switch (ObjWriting::Configuration.ImageOutputFormat)
         {
         case ImageOutputFormat_e::DDS:
+#ifndef IWI_NS
+        case ImageOutputFormat_e::IWI:
+#endif
             m_writer = std::make_unique<DdsWriter>();
             break;
+#ifdef IWI_NS
         case ImageOutputFormat_e::IWI:
             m_writer = std::make_unique<IWI_NS::IwiWriter>();
             break;
+#endif
         default:
             assert(false);
             m_writer = nullptr;

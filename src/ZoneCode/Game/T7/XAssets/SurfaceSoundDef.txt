@@ -1,0 +1,6 @@
+// =========================================
+// SurfaceSoundDef
+// =========================================
+use SurfaceSoundDef;
+set block XFILE_BLOCK_TEMP;
+set string name;

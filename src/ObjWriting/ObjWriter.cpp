@@ -7,6 +7,7 @@
 #include "Game/T4/ObjWriterT4.h"
 #include "Game/T5/ObjWriterT5.h"
 #include "Game/T6/ObjWriterT6.h"
+#include "Game/T7/ObjWriterT7.h"
 #include "ObjWriting.h"
 
 #include <cassert>
@@ -50,6 +51,7 @@ IObjWriter* IObjWriter::GetObjWriterForGame(GameId game)
         new T4::ObjWriter(),
         new T5::ObjWriter(),
         new T6::ObjWriter(),
+        new T7::ObjWriter(),
     };
     static_assert(std::extent_v<decltype(objWriters)> == static_cast<unsigned>(GameId::COUNT));
 

@@ -280,3 +280,16 @@ are supported to be dumped to disk (using `Unlinker`) and loaded from disk (usin
 | FootstepTableDef       | ❌              | ❌              |                                                                                                                                                                |
 | FootstepFXTableDef     | ❌              | ❌              |                                                                                                                                                                |
 | ZBarrierDef            | ✅              | ✅              |                                                                                                                                                                |
+
+## T7 (Call of Duty: Black Ops III)
+
+Fastfiles can only be loaded by the x64 build. Building fastfiles is not supported.
+
+| Asset Type      | Dumping Support | Loading Support | Notes |
+|-----------------|-----------------|-----------------|-------|
+| XAnimParts      | ✅              | ❌              |  |
+| XModel          | ✅              | ❌              | Model data can be exported to `XMODEL_EXPORT/XMODEL_BIN`, `OBJ`, `GLB/GLTF`. Streamed meshes are read from the zone xpak. |
+| GfxImage        | ✅              | ❌              | Streamed images are read from the zone xpak. |
+| RawFile         | ✅              | ❌              |  |
+| StringTable     | ✅              | ❌              |  |
+| ScriptParseTree | ✅              | ❌              |  |

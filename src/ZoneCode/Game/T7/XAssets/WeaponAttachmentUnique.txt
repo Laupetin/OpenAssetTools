@@ -1,0 +1,73 @@
+// =========================================
+// WeaponAttachmentUnique
+// =========================================
+use WeaponAttachmentUnique;
+set reusable scr60;
+set reusable models248;
+set reusable models250;
+set reusable strings258;
+set reusable strings260;
+set reusable strings3B8;
+set reusable unknown3E0;
+set block XFILE_BLOCK_TEMP;
+set string name;
+set string string8;
+set string string10;
+set string string40;
+set string string50;
+set string string420;
+set string string428;
+set string string430;
+set string string438;
+set string string440;
+set string string448;
+set string string450;
+set string string458;
+set string string460;
+set string string468;
+set string string470;
+set string string478;
+set string string480;
+set string string488;
+set string string490;
+set string string498;
+set string string4A0;
+set string string4A8;
+set string string4B0;
+set string string4B8;
+set string string4C0;
+set string string4C8;
+set string string4D0;
+set string string4D8;
+set string string4E0;
+set string string4E8;
+set string string4F0;
+set string string4F8;
+set string string500;
+set string string508;
+set string string510;
+set string string518;
+set count scr60 32;
+set count models248 5;
+set count models250 5;
+set string strings258;
+set count strings258 5;
+set string strings260;
+set count strings260 5;
+set string strings3B8;
+set count strings3B8 197;
+set count unknown3E0 0x54;
+set allocalign unknown3E0 4;
+reorder:
+    ...
+    string4B8
+    string500
+    string508
+    string510
+    string518;
+
+// AttachmentUniqueCosmetic
+use AttachmentUniqueCosmetic;
+set string stringD0;
+set string stringD8;
+set string stringE0;

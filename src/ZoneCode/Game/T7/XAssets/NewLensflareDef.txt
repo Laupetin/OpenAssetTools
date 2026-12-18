@@ -1,0 +1,25 @@
+// =========================================
+// NewLensflareDef
+// =========================================
+use NewLensflareDef;
+set reusable elements;
+set reusable unknown10;
+set reusable unknown18;
+set block XFILE_BLOCK_TEMP;
+set string name;
+set count elements elementCount;
+set allocalign elements 16;
+set count unknown10 elementCount * 0xD0;
+set allocalign unknown10 4;
+set count unknown18 unknown18Count * 0x40;
+set allocalign unknown18 4;
+
+// NewLensflareElement
+set string NewLensflareElement::name;
+
+// GfxDynamicBuffer
+use GfxDynamicBuffer;
+set reusable data;
+set block data XFILE_BLOCK_PHYSICAL;
+set count data stride * count;
+set allocalign data 256;

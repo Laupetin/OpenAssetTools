@@ -1,0 +1,113 @@
+// =========================================
+// XAnimParts
+// =========================================
+use XAnimParts;
+set reusable names;
+set reusable dataByte;
+set reusable dataShort;
+set reusable dataInt;
+set reusable randomDataShort;
+set reusable randomDataByte;
+set reusable randomDataInt;
+set reusable extraChannelData;
+set reusable ikPitchLayers;
+set reusable ikPitchBones;
+set reusable notify;
+set reusable startupNotify;
+set reusable shutdownNotify;
+set reusable deltaPart;
+set block XFILE_BLOCK_TEMP;
+set string name;
+set count names boneCount[PART_TYPE_ALL];
+set count notify notifyCount;
+set count startupNotify startupNotifyCount;
+set count shutdownNotify shutdownNotifyCount;
+set count deltaPart 1;
+set count dataByte dataByteCount;
+set count dataShort dataShortCount;
+set count dataInt dataIntCount;
+set count randomDataShort randomDataShortCount;
+set count randomDataByte randomDataByteCount;
+set count randomDataInt randomDataIntCount;
+set count extraChannelData extraChannelDataCount;
+set count indices::_1 indexCount;
+set count indices::_2 indexCount;
+set condition indices::_1 numframes < 256;
+set condition indices::data never;
+set count ikPitchLayers numIKPitchLayers;
+set count ikPitchBones numIKPitchBones;
+reorder:
+    name
+    names
+    notify
+    startupNotify
+    shutdownNotify
+    deltaPart
+    dataByte
+    dataShort
+    dataInt
+    randomDataShort
+    randomDataByte
+    randomDataInt
+    extraChannelData
+    indices
+    ikPitchLayers
+    ikPitchBones;
+
+// XAnimDeltaPart
+use XAnimDeltaPart;
+set reusable trans;
+set reusable quat2;
+set reusable quat;
+set count trans 1;
+set count quat2 1;
+set count quat 1;
+
+// XAnimPartTrans
+use XAnimPartTrans;
+set condition u::frames size > 0;
+set condition u::frames::indices::_1 XAnimParts::numframes < 256;
+set arraysize u::frames::indices::_1 size + 1;
+set arraysize u::frames::indices::_2 size + 1;
+set condition u::frames::frames::_1 smallTrans;
+set count u::frames::frames::_1 size + 1;
+set count u::frames::frames::_2 size + 1;
+set allocalign u::frames::frames::_2 4;
+
+// XAnimPartTransFrames
+reorder XAnimPartTransFrames:
+    indices
+    frames;
+
+// XAnimDeltaPartQuat2
+use XAnimDeltaPartQuat2;
+set condition u::frames size > 0;
+set condition u::frames::indices::_1 XAnimParts::numframes < 256;
+set arraysize u::frames::indices::_1 size + 1;
+set arraysize u::frames::indices::_2 size + 1;
+set count u::frames::frames size + 1;
+set allocalign u::frames::frames 4;
+
+// XAnimDeltaPartQuatDataFrames2
+reorder XAnimDeltaPartQuatDataFrames2:
+    indices
+    frames;
+
+// XAnimDeltaPartQuat
+use XAnimDeltaPartQuat;
+set condition u::frames size > 0;
+set condition u::frames::indices::_1 XAnimParts::numframes < 256;
+set arraysize u::frames::indices::_1 size + 1;
+set arraysize u::frames::indices::_2 size + 1;
+set count u::frames::frames size + 1;
+set allocalign u::frames::frames 4;
+
+// XAnimDeltaPartQuatDataFrames
+reorder XAnimDeltaPartQuatDataFrames:
+    indices
+    frames;
+
+// XAnimIndices
+use XAnimIndices;
+set reusable _1;
+set reusable _2;

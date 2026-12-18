@@ -1,0 +1,22 @@
+// =========================================
+// PhysConstraints
+// =========================================
+use PhysConstraints;
+set block XFILE_BLOCK_TEMP;
+set string name;
+
+// Material
+use Material;
+set reusable textureTable;
+set reusable samplerTable;
+set reusable constantTable;
+
+// MaterialTechniqueConstantBuffer
+use MaterialTechniqueConstantBuffer;
+set reusable dsStatic;
+set reusable vsStatic;
+set reusable psStatic;
+
+// GfxStaticConstantBufferLoadDef
+use GfxStaticConstantBufferLoadDef;
+set reusable initData;

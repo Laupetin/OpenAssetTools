@@ -14,6 +14,7 @@ NLOHMANN_JSON_SERIALIZE_ENUM(GameId,
                                  {GameId::T4,  "t4" },
                                  {GameId::T5,  "t5" },
                                  {GameId::T6,  "t6" },
+                                 {GameId::T7,  "t7" },
 });
 
 NLOHMANN_JSON_SERIALIZE_ENUM(GamePlatform,

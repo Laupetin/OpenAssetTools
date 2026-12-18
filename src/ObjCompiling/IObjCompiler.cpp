@@ -7,6 +7,7 @@
 #include "Game/T4/ObjCompilerT4.h"
 #include "Game/T5/ObjCompilerT5.h"
 #include "Game/T6/ObjCompilerT6.h"
+#include "Game/T7/ObjCompilerT7.h"
 
 #include <cassert>
 
@@ -20,6 +21,7 @@ const IObjCompiler* IObjCompiler::GetObjCompilerForGame(GameId game)
         new T4::ObjCompiler(),
         new T5::ObjCompiler(),
         new T6::ObjCompiler(),
+        new T7::ObjCompiler(),
     };
     static_assert(std::extent_v<decltype(objCompilers)> == static_cast<unsigned>(GameId::COUNT));
 
