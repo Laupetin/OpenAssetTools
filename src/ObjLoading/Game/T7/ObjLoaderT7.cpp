@@ -3,18 +3,34 @@
 #include "Asset/GlobalAssetPoolsLoader.h"
 #include "Game/T7/AssetMarkerT7.h"
 #include "Game/T7/T7.h"
+#include "ObjContainer/XPak/XPak.h"
+
+#include <format>
 
 using namespace T7;
 
 void ObjLoader::LoadReferencedContainersForZone(ISearchPath& searchPath, Zone& zone) const
 {
-    (void)searchPath;
-    (void)zone;
+    auto* existingXPak = IXPak::Repository.GetContainerByName(zone.m_name);
+    if (existingXPak != nullptr)
+    {
+        IXPak::Repository.AddContainerReference(existingXPak, &zone);
+        return;
+    }
+
+    const auto xpakFilename = std::format("{}.xpak", zone.m_name);
+    auto file = searchPath.Open(xpakFilename);
+    if (!file.IsOpen())
+        return;
+
+    auto xpak = IXPak::Create(xpakFilename, std::move(file.m_stream));
+    if (xpak->Initialize())
+        IXPak::Repository.AddContainer(std::move(xpak), &zone);
 }
 
 void ObjLoader::UnloadContainersOfZone(Zone& zone) const
 {
-    (void)zone;
+    IXPak::Repository.RemoveContainerReferences(&zone);
 }
 
 namespace

@@ -7,6 +7,7 @@
 #include "Game/T4/XModel/XModelToCommonConverterT4.h"
 #include "Game/T5/XModel/XModelToCommonConverterT5.h"
 #include "Game/T6/XModel/XModelToCommonConverterT6.h"
+#include "Game/T7/XModel/XModelToCommonConverterT7.h"
 
 #include <cassert>
 
@@ -22,7 +23,7 @@ namespace xmodel
             new ToCommonConverterT4(),
             new ToCommonConverterT5(),
             new ToCommonConverterT6(),
-            nullptr,
+            new ToCommonConverterT7(),
         };
         static_assert(std::extent_v<decltype(toCommonConverters)> == static_cast<unsigned>(GameId::COUNT));
         assert(static_cast<unsigned>(gameId) < static_cast<unsigned>(GameId::COUNT));

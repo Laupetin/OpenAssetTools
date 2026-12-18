@@ -22,6 +22,7 @@ function ObjLoading:link(links)
 	links:linkto(minizip)
 	links:linkto(zlib)
 	links:linkto(libtomcrypt)
+	links:linkto(lz4)
 end
 
 function ObjLoading:use()
@@ -66,4 +67,5 @@ function ObjLoading:project()
 		eigen:include(includes)
 		json:include(includes)
 		libtomcrypt:include(includes)
+		lz4:include(includes)
 end

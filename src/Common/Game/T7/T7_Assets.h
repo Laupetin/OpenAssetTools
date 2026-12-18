@@ -153,6 +153,7 @@ namespace T7
     typedef uint uint3[3];
     typedef byte byte16;
     typedef uint32_t ScrString_t;
+    typedef ScrString_t ScriptString;
     typedef uint16_t r_index_t;
 
     struct Material;
@@ -1419,16 +1420,21 @@ namespace T7
         XAnimPartTransData u;
     };
 
+    struct XQuat2
+    {
+        int16_t value[2];
+    };
+
     struct XAnimDeltaPartQuatDataFrames2
     {
-        int16_t (*frames)[2];
+        XQuat2* frames;
         XAnimDynamicIndices indices;
     };
 
     union XAnimDeltaPartQuatData2
     {
         XAnimDeltaPartQuatDataFrames2 frames;
-        int16_t frame0[2];
+        XQuat2 frame0;
     };
 
     struct XAnimDeltaPartQuat2
@@ -1438,16 +1444,21 @@ namespace T7
         XAnimDeltaPartQuatData2 u;
     };
 
+    struct XQuat
+    {
+        int16_t value[4];
+    };
+
     struct XAnimDeltaPartQuatDataFrames
     {
-        int16_t (*frames)[4];
+        XQuat* frames;
         XAnimDynamicIndices indices;
     };
 
     union XAnimDeltaPartQuatData
     {
         XAnimDeltaPartQuatDataFrames frames;
-        int16_t frame0[4];
+        XQuat frame0;
     };
 
     struct XAnimDeltaPartQuat
@@ -1545,18 +1556,20 @@ namespace T7
         XAnimDeltaPart* deltaPart;
     };
 
-    enum BoneCountTypes
+    enum XAnimPartType
     {
-        NoneRotatedBoneCount,
-        TwoDRotatedBoneCount,
-        NormalRotatedBoneCount,
-        TwoDStaticRotatedBoneCount,
-        NormalStaticRotatedBoneCount,
-        NormalTranslatedBoneCount,
-        PreciseTranslatedBoneCount,
-        StaticTranslatedBoneCount,
-        NoneTranslatedBoneCount,
-        TotalBoneCount
+        PART_TYPE_NO_QUAT,
+        PART_TYPE_HALF_QUAT,
+        PART_TYPE_FULL_QUAT,
+        PART_TYPE_HALF_QUAT_NO_SIZE,
+        PART_TYPE_FULL_QUAT_NO_SIZE,
+        PART_TYPE_SMALL_TRANS,
+        PART_TYPE_TRANS,
+        PART_TYPE_TRANS_NO_SIZE,
+        PART_TYPE_NO_TRANS,
+        PART_TYPE_ALL,
+
+        PART_TYPE_COUNT
     };
 
     struct LightDescription

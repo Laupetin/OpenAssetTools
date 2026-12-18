@@ -18,7 +18,7 @@ set reusable shutdownNotify;
 set reusable deltaPart;
 set block XFILE_BLOCK_TEMP;
 set string name;
-set count names boneCount[TotalBoneCount];
+set count names boneCount[PART_TYPE_ALL];
 set count notify notifyCount;
 set count startupNotify startupNotifyCount;
 set count shutdownNotify shutdownNotifyCount;
