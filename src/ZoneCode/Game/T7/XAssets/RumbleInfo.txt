@@ -1,0 +1,11 @@
+// =========================================
+// RumbleInfo
+// =========================================
+use RumbleInfo;
+set reusable unknown10;
+set reusable unknown18;
+set block XFILE_BLOCK_TEMP;
+set string name;
+
+// RumbleGraph
+set string RumbleGraph::name;

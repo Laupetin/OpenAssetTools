@@ -22,6 +22,7 @@ namespace image
             new ToCommonConverterT4(),
             new ToCommonConverterT5(),
             new ToCommonConverterT6(),
+            nullptr,
         };
         static_assert(std::extent_v<decltype(toCommonConverters)> == static_cast<unsigned>(GameId::COUNT));
         assert(static_cast<unsigned>(gameId) < static_cast<unsigned>(GameId::COUNT));

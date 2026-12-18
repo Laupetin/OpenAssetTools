@@ -1,0 +1,26 @@
+// =========================================
+// ScriptBundle
+// =========================================
+use ScriptBundle;
+set reusable kvps;
+set reusable objects;
+set block XFILE_BLOCK_TEMP;
+set string name;
+set count kvps kvpCount;
+set count objects objectCount;
+
+// ScriptBundleObject
+set count ScriptBundleObject::kvps kvpCount;
+
+// ScriptBundleKVP
+use ScriptBundleKVP;
+set condition asset::anonymous never;
+set condition asset::image value != 0 && type == SCRIPTBUNDLE_VALUE_IMAGE;
+set condition asset::anim value != 0 && (type == SCRIPTBUNDLE_VALUE_XANIM || type == SCRIPTBUNDLE_VALUE_XANIM_2);
+set condition asset::xcam value != 0 && type == SCRIPTBUNDLE_VALUE_XCAM;
+set condition asset::model value != 0 && type == SCRIPTBUNDLE_VALUE_XMODEL;
+set condition asset::surfaceFx value != 0 && type == SCRIPTBUNDLE_VALUE_SURFACEFX_TABLE;
+
+// ScriptBundleObject
+use ScriptBundleObject;
+set reusable kvps;

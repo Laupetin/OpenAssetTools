@@ -1,0 +1,6 @@
+// =========================================
+// LaserDef
+// =========================================
+use LaserDef;
+set block XFILE_BLOCK_TEMP;
+set string name;

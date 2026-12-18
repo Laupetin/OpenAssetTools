@@ -1,0 +1,39 @@
+// =========================================
+// Material
+// =========================================
+use Material;
+set block XFILE_BLOCK_TEMP;
+set string info::name;
+set count textureTable textureCount;
+set reusable textureTable;
+set count samplerTable samplerCount;
+set reusable samplerTable;
+set allocalign samplerTable 16;
+set count constantTable constantCount;
+set reusable constantTable;
+set allocalign constantTable 16;
+
+// MaterialTechniqueConstantBuffer
+use MaterialTechniqueConstantBuffer;
+set reusable dsStatic;
+set reusable vsStatic;
+set reusable psStatic;
+
+// MaterialStaticConstantBuffer
+set string MaterialStaticConstantBuffer::name;
+set allocalign MaterialStaticConstantBuffer 16;
+
+// GfxConstantBuffer
+use GfxConstantBuffer;
+set condition buffer1 never;
+set condition buffer2 never;
+set condition buffer3 never;
+set condition buffer4 never;
+set condition buffer5 never;
+
+// GfxStaticConstantBufferLoadDef
+use GfxStaticConstantBufferLoadDef;
+set reusable initData;
+set block initData XFILE_BLOCK_PHYSICAL;
+set count initData initDataSize;
+set allocalign initData 256;

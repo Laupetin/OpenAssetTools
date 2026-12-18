@@ -1,0 +1,14 @@
+// =========================================
+// Objective
+// =========================================
+use Objective;
+set reusable kvps;
+set block XFILE_BLOCK_TEMP;
+set string name;
+set condition unknown30 type != 2 && type != 3;
+set string unknown38;
+set condition unknown38 type != 2 && type != 3;
+set string unknown40;
+set string unknown48;
+set string unknown58;
+set count kvps kvpCount;
