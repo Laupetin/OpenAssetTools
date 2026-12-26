@@ -17,18 +17,18 @@
     "@fontsource/inter": "5.3.2",
     "@primeuix/themes": "2.0.3",
     "@vueuse/core": "15.1.0",
-    "pinia": "4.1.0",
+    "pinia": "4.1.1",
     "primevue": "4.5.5",
-    "three": "0.187.0",
-    "vue": "3.5.47",
-    "vue-router": "5.7.1"
+    "three": "0.188.0",
+    "vue": "3.5.48",
+    "vue-router": "5.7.6"
   },
   "devDependencies": {
     "@tsconfig/node24": "24.0.6",
     "@types/jsdom": "30.0.0",
     "@types/node": "26.6.12",
-    "@types/three": "0.187.0",
-    "@vitejs/plugin-vue": "6.1.1",
+    "@types/three": "0.188.0",
+    "@vitejs/plugin-vue": "6.1.2",
     "@vitest/eslint-plugin": "1.6.28",
     "@vue/eslint-config-prettier": "10.2.0",
     "@vue/eslint-config-typescript": "14.9.0",
@@ -37,16 +37,16 @@
     "@webwindowed/vite-plugin-cpp-header": "1.1.0",
     "@webwindowed/web-api": "1.0.0",
     "eslint": "10.17.0",
-    "eslint-plugin-vue": "10.13.0",
+    "eslint-plugin-vue": "10.14.0",
     "jiti": "2.7.0",
     "jsdom": "31.3.0",
     "npm-run-all2": "9.1.0",
     "prettier": "3.10.3",
-    "sass": "1.109.0",
-    "typescript": "7.0.2",
-    "vite": "8.4.4",
+    "sass": "2.3.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.5",
     "vite-plugin-vue-devtools": "8.2.1",
     "vitest": "5.1.2",
-    "vue-tsc": "3.4.1"
+    "vue-tsc": "3.4.4"
   }
 }
