@@ -873,26 +873,20 @@ namespace
                 surface.flags |= XSURFACE_FLAG_DEFORMED;
 #endif
 
-            if (surfaceIsRigid)
+            constexpr auto maxVertices = static_cast<size_t>(std::numeric_limits<decltype(XSurface::vertCount)>::max());
+            if (vertexOffset + xmodelToCommonVertexIndexLookup.size() > maxVertices)
             {
-                constexpr auto maxVerticesForRigid = static_cast<size_t>(std::numeric_limits<decltype(XSurface::vertCount)>::max());
-                if (vertexOffset + xmodelToCommonVertexIndexLookup.size() > maxVerticesForRigid)
-                {
-                    con::error("Lod exceeds limit of {} vertices for rigid models", maxVerticesForRigid);
-                    return false;
-                }
+                con::error("Lod exceeds limit of {} vertices", maxVertices);
+                return false;
             }
-            else
-            {
-                constexpr auto maxVerticesForAnimated =
-                    std::min(static_cast<size_t>(std::numeric_limits<decltype(XSurface::vertCount)>::max()),
-                             static_cast<size_t>(std::numeric_limits<std::remove_extent_t<decltype(XSurfaceVertexInfo::vertCount)>>::max()));
 
-                if (vertexOffset + xmodelToCommonVertexIndexLookup.size() > maxVerticesForAnimated)
-                {
-                    con::error("Lod exceeds limit of {} vertices for animated models", maxVerticesForAnimated);
-                    return false;
-                }
+            // vertInfo.vertCount is per surface, so only the vertices of this surface count towards it
+            constexpr auto maxVerticesForAnimated =
+                static_cast<size_t>(std::numeric_limits<std::remove_extent_t<decltype(XSurfaceVertexInfo::vertCount)>>::max());
+            if (!surfaceIsRigid && xmodelToCommonVertexIndexLookup.size() > maxVerticesForAnimated)
+            {
+                con::error("Surface exceeds limit of {} vertices for animated surfaces", maxVerticesForAnimated);
+                return false;
             }
 
             surface.baseVertIndex = static_cast<uint16_t>(vertexOffset);
