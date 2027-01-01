@@ -14,14 +14,14 @@
     "format": "prettier --write ."
   },
   "dependencies": {
-    "@fontsource/inter": "5.3.2",
+    "@fontsource/inter": "6.0.1",
     "@primeuix/themes": "2.0.3",
     "@vueuse/core": "15.1.0",
     "pinia": "4.1.1",
     "primevue": "4.5.5",
     "three": "0.188.0",
     "vue": "3.5.48",
-    "vue-router": "5.7.6"
+    "vue-router": "5.7.7"
   },
   "devDependencies": {
     "@tsconfig/node24": "24.0.6",
@@ -29,7 +29,7 @@
     "@types/node": "26.6.12",
     "@types/three": "0.188.0",
     "@vitejs/plugin-vue": "6.1.2",
-    "@vitest/eslint-plugin": "1.6.28",
+    "@vitest/eslint-plugin": "1.6.30",
     "@vue/eslint-config-prettier": "10.2.0",
     "@vue/eslint-config-typescript": "14.9.0",
     "@vue/test-utils": "2.6.0",
@@ -44,9 +44,9 @@
     "prettier": "3.10.3",
     "sass": "2.3.0",
     "typescript": "7.1.2",
-    "vite": "8.4.5",
+    "vite": "8.4.6",
     "vite-plugin-vue-devtools": "8.2.1",
     "vitest": "5.1.2",
-    "vue-tsc": "3.4.4"
+    "vue-tsc": "3.4.5"
   }
 }
