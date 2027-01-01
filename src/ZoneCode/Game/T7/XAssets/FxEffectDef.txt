@@ -1,0 +1,77 @@
+// =========================================
+// FxEffectDef
+// =========================================
+use FxEffectDef;
+set reusable elemDefs;
+set block XFILE_BLOCK_TEMP;
+set string name;
+set count elemDefs elemDefCountLooping + elemDefCountOneShot + elemDefCountEmission;
+
+// FxElemDef
+use FxElemDef;
+set reusable velSamples;
+set reusable inheritSamples;
+set reusable visSamples;
+set reusable attSamples;
+set count velSamples velIntervalCount + 1;
+set allocalign velSamples 4;
+set count inheritSamples (inhIntervalCount + 1) * 8;
+set allocalign inheritSamples 4;
+set count visSamples visStateIntervalCount + 1;
+set allocalign visSamples 4;
+set count attSamples (attIntervalCount + 1) * 8;
+set allocalign attSamples 4;
+
+// FxElemDefVisuals
+use FxElemDefVisuals;
+set reusable markArray;
+set reusable array;
+set condition markArray FxElemDef::elemType == FX_ELEM_TYPE_DECAL;
+set count markArray FxElemDef::visualCount;
+set condition array FxElemDef::elemType != FX_ELEM_TYPE_DECAL && FxElemDef::visualCount > 1;
+set count array FxElemDef::visualCount;
+set condition instance FxElemDef::elemType != FX_ELEM_TYPE_DECAL && FxElemDef::visualCount <= 1;
+
+// FxElemVisuals
+use FxElemVisuals;
+set condition anonymous never;
+set condition material FxElemDef::elemType <= FX_ELEM_TYPE_CLOUD;
+set condition model FxElemDef::elemType == FX_ELEM_TYPE_MODEL;
+set condition effectDef FxElemDef::elemType == FX_ELEM_TYPE_RUNNER;
+set condition soundName FxElemDef::elemType == FX_ELEM_TYPE_SOUND;
+set condition lightDescription FxElemDef::elemType == FX_ELEM_TYPE_OMNI_LIGHT;
+set condition lightDef FxElemDef::elemType == FX_ELEM_TYPE_SPOT_LIGHT;
+
+// FxEffectDefRef
+use FxEffectDefRef;
+set condition handle never;
+set string name;
+set assetref name AssetFx;
+
+// FxElemSound
+set string FxElemSound::sound;
+
+// FxElemExtendedDefPtr
+use FxElemExtendedDefPtr;
+set reusable unknownDef;
+set reusable trailDef;
+set reusable unknownA;
+set condition unknownDef FxElemDef::elemType != FX_ELEM_TYPE_TRAIL
+                      && FxElemDef::elemType != FX_ELEM_TYPE_SPOT_LIGHT
+                      && FxElemDef::elemType != FX_ELEM_TYPE_OMNI_LIGHT
+                      && FxElemDef::elemType != FX_ELEM_TYPE_LENS_FLARE;
+set condition spotLightDef never;
+set condition trailDef FxElemDef::elemType == FX_ELEM_TYPE_TRAIL;
+set condition unknownA FxElemDef::elemType == FX_ELEM_TYPE_SPOT_LIGHT;
+set count unknownA 12;
+set allocalign unknownA 4;
+set condition lightDescription FxElemDef::elemType == FX_ELEM_TYPE_OMNI_LIGHT;
+set condition lensflareDef FxElemDef::elemType == FX_ELEM_TYPE_LENS_FLARE;
+
+// FxTrailDef
+use FxTrailDef;
+set reusable verts;
+set reusable inds;
+set count verts vertCount;
+set allocalign verts 4;
+set count inds indCount;

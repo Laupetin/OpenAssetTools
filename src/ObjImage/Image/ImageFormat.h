@@ -24,6 +24,7 @@ namespace image
         BC3,
         BC4,
         BC5,
+        BC7,
 
         MAX
     };
@@ -151,6 +152,7 @@ namespace image
         extern const ImageFormatBlockCompressed BC3;
         extern const ImageFormatBlockCompressed BC4;
         extern const ImageFormatBlockCompressed BC5;
+        extern const ImageFormatBlockCompressed BC7;
 
         extern const ImageFormat* const ALL[std::to_underlying(ImageFormatId::MAX)];
     } // namespace format

@@ -7,6 +7,7 @@
 #include "T4/GameT4.h"
 #include "T5/GameT5.h"
 #include "T6/GameT6.h"
+#include "T7/GameT7.h"
 #include "Utils/StringUtils.h"
 
 #include <cassert>
@@ -21,6 +22,7 @@ IGame* IGame::GetGameById(GameId gameId)
         new T4::Game(),
         new T5::Game(),
         new T6::Game(),
+        new T7::Game(),
     };
     static_assert(std::extent_v<decltype(games)> == static_cast<unsigned>(GameId::COUNT));
 

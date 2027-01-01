@@ -7,6 +7,7 @@
 #include "Game/T4/Zone/Definition/ZoneDefWriterT4.h"
 #include "Game/T5/Zone/Definition/ZoneDefWriterT5.h"
 #include "Game/T6/Zone/Definition/ZoneDefWriterT6.h"
+#include "Game/T7/Zone/Definition/ZoneDefWriterT7.h"
 #include "Pool/XAssetInfo.h"
 
 #include <cassert>
@@ -53,6 +54,7 @@ const IZoneDefWriter* IZoneDefWriter::GetZoneDefWriterForGame(GameId game)
         new T4::ZoneDefWriter(),
         new T5::ZoneDefWriter(),
         new T6::ZoneDefWriter(),
+        new T7::ZoneDefWriter(),
     };
     static_assert(std::extent_v<decltype(zoneDefWriters)> == static_cast<unsigned>(GameId::COUNT));
 

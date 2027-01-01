@@ -7,6 +7,7 @@
 #include "T4/CommonAssetT4.h"
 #include "T5/CommonAssetT5.h"
 #include "T6/CommonAssetT6.h"
+#include "T7/CommonAssetT7.h"
 
 #include <cassert>
 
@@ -20,6 +21,7 @@ ICommonAssetTypeMapper* ICommonAssetTypeMapper::GetCommonAssetMapperByGame(GameI
         new T4::CommonAssetTypeMapper(),
         new T5::CommonAssetTypeMapper(),
         new T6::CommonAssetTypeMapper(),
+        new T7::CommonAssetTypeMapper(),
     };
     static_assert(std::extent_v<decltype(assetTypeMappers)> == static_cast<unsigned>(GameId::COUNT));
 

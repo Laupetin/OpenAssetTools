@@ -1,0 +1,19 @@
+// =========================================
+// GfxImage
+// =========================================
+use GfxImage;
+set reusable pixels;
+set reusable fallbackPixels;
+set block XFILE_BLOCK_TEMP;
+set string name;
+set condition pixels streaming == 0 && delayLoadPixels == 0;
+set block pixels XFILE_BLOCK_PHYSICAL;
+set count pixels totalSize;
+set allocalign pixels 256;
+set block fallbackPixels XFILE_BLOCK_PHYSICAL;
+set count fallbackPixels fallbackSize;
+set allocalign fallbackPixels 256;
+reorder:
+    name
+    pixels
+    fallbackPixels;

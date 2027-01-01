@@ -1,0 +1,73 @@
+// =========================================
+// XModel
+// =========================================
+use XModel;
+set reusable boneNames;
+set reusable parentList;
+set reusable tagAngles;
+set reusable tagPositions;
+set reusable partClassification;
+set reusable baseMat;
+set reusable meshMaterials;
+set reusable collSurfs;
+set reusable boneInfo;
+set reusable collmaps;
+set reusable submodels;
+set block XFILE_BLOCK_TEMP;
+set string name;
+set count boneNames numBones + numCosmeticBones;
+set count parentList numBones + numCosmeticBones - numRootBones;
+set count tagAngles numBones + numCosmeticBones - numRootBones;
+set allocalign tagAngles 4;
+set count tagPositions numBones + numCosmeticBones - numRootBones;
+set count partClassification numBones + numCosmeticBones;
+set count baseMat numBones + numCosmeticBones;
+set count meshMaterials numLods;
+set count collSurfs numCollSurfs;
+set count boneInfo numBones;
+set count collmaps numCollmaps;
+set count submodels numSubmodels;
+
+// XModelMeshMaterials
+use XModelMeshMaterials;
+set reusable materials;
+set reusable himipInvSqRadii;
+set count materials numMaterials;
+set count himipInvSqRadii numMaterials;
+
+// XModelCollSurf_s
+set count XModelCollSurf_s::collTris numCollTris;
+
+// PhysGeomList
+use PhysGeomList;
+set reusable geoms;
+set count geoms count;
+set allocalign geoms 16;
+
+// PhysGeomInfo
+set allocalign PhysGeomInfo::brush 16;
+
+// BrushWrapper
+use BrushWrapper;
+set reusable sides;
+set reusable verts;
+set reusable planes;
+set count sides numsides;
+set count verts numverts;
+set count planes numsides;
+
+// XModelCollSurf_s
+use XModelCollSurf_s;
+set reusable collTris;
+
+// Collmap
+use Collmap;
+set reusable geomList;
+
+// PhysGeomInfo
+use PhysGeomInfo;
+set reusable brush;
+
+// cbrushside_t
+use cbrushside_t;
+set reusable plane;

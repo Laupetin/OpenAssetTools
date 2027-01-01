@@ -18,6 +18,7 @@ It currently offers support for the PC versions of:
 - [T4 (World at War - 2008)](https://en.wikipedia.org/wiki/Call_of_Duty:_World_at_War)
 - [T5 (Black Ops - 2010)](https://en.wikipedia.org/wiki/Call_of_Duty:_Black_Ops)
 - [T6 (Black Ops II - 2012)](https://en.wikipedia.org/wiki/Call_of_Duty:_Black_Ops_II)
+- [T7 (Black Ops III - 2015)](https://en.wikipedia.org/wiki/Call_of_Duty:_Black_Ops_III)
 
 with very varying progress on the different games.
 

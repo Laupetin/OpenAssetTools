@@ -1,0 +1,122 @@
+// =========================================
+// MaterialTechniqueSet
+// =========================================
+use MaterialTechniqueSet;
+set block XFILE_BLOCK_TEMP;
+set string name;
+set reusable techniques;
+
+// MaterialTechnique
+use MaterialTechnique;
+set string name;
+set reusable stateMap;
+set allocalign stateMap 4;
+reorder:
+    drawMethods
+    name
+    stateMap;
+
+// MaterialDrawMethod
+use MaterialDrawMethod;
+set reusable vertexShader;
+set reusable localShader;
+set reusable vertexDecl;
+set allocalign vertexDecl 4;
+set reusable pixelShader;
+set reusable geometryShader;
+set reusable hullShader;
+set reusable domainShader;
+set reusable args;
+set count args stableArgCount;
+reorder:
+    vertexShader
+    localShader
+    vertexDecl
+    pixelShader
+    geometryShader
+    hullShader
+    domainShader
+    args;
+
+// MaterialShaderArgument
+set condition MaterialShaderArgument::u::literalConst MaterialShaderArgument::type == 0;
+
+// MaterialVertexShader
+use MaterialVertexShader;
+set string name;
+set string extraDef;
+set condition prog::vs never;
+set count prog::loadDef::program prog::loadDef::programSize;
+
+// MaterialPixelShader
+use MaterialPixelShader;
+set string name;
+set string extraDef;
+set condition prog::ps never;
+set count prog::loadDef::program prog::loadDef::programSize;
+
+// MaterialGeometryShader
+use MaterialGeometryShader;
+set string name;
+set string extraDef;
+set condition prog::ps never;
+set count prog::loadDef::program prog::loadDef::programSize;
+
+// MaterialLocalShader
+use MaterialLocalShader;
+set string name;
+set string extraDef;
+set condition prog::ps never;
+set count prog::loadDef::program prog::loadDef::programSize;
+
+// MaterialHullShader
+use MaterialHullShader;
+set string name;
+set string extraDef;
+set condition prog::ps never;
+set count prog::loadDef::program prog::loadDef::programSize;
+
+// MaterialDomainShader
+use MaterialDomainShader;
+set string name;
+set string extraDef;
+set condition prog::ps never;
+set count prog::loadDef::program prog::loadDef::programSize;
+
+// GfxStateMap
+use GfxStateMap;
+set condition blendState never;
+set condition depthStencilState never;
+set condition depthStencilState_reverseDepthTest never;
+set condition depthStencilState_replaceStencil never;
+set condition rasterizerState never;
+set condition rasterizerState_reverseCull never;
+set condition rasterizerState_depthClipDisable never;
+
+// MaterialArgumentDef
+use MaterialArgumentDef;
+set reusable literalConst;
+
+// GfxVertexShaderLoadDef
+use GfxVertexShaderLoadDef;
+set reusable program;
+
+// GfxPixelShaderLoadDef
+use GfxPixelShaderLoadDef;
+set reusable program;
+
+// GfxGeometryShaderLoadDef
+use GfxGeometryShaderLoadDef;
+set reusable program;
+
+// GfxLocalShaderLoadDef
+use GfxLocalShaderLoadDef;
+set reusable program;
+
+// GfxHullShaderLoadDef
+use GfxHullShaderLoadDef;
+set reusable program;
+
+// GfxDomainShaderLoadDef
+use GfxDomainShaderLoadDef;
+set reusable program;

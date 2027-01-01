@@ -7,6 +7,7 @@
 #include "Game/T4/ObjLoaderT4.h"
 #include "Game/T5/ObjLoaderT5.h"
 #include "Game/T6/ObjLoaderT6.h"
+#include "Game/T7/ObjLoaderT7.h"
 
 #include <cassert>
 
@@ -20,6 +21,7 @@ const IObjLoader* IObjLoader::GetObjLoaderForGame(GameId game)
         new T4::ObjLoader(),
         new T5::ObjLoader(),
         new T6::ObjLoader(),
+        new T7::ObjLoader(),
     };
     static_assert(std::extent_v<decltype(zoneCreators)> == static_cast<unsigned>(GameId::COUNT));
 

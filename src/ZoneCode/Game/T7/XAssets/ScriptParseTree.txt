@@ -1,0 +1,9 @@
+// =========================================
+// ScriptParseTree
+// =========================================
+use ScriptParseTree;
+set reusable buffer;
+set block XFILE_BLOCK_TEMP;
+set string name;
+set count buffer len + 1;
+set allocalign buffer 32;

@@ -1,0 +1,99 @@
+// Game: Black Ops 3 (T7)
+game T7;
+wordsize 64;
+
+// Game Assets
+asset PhysPreset AssetPhysPreset;
+asset PhysConstraints AssetPhysConstraints;
+asset XAnimParts AssetXAnim;
+asset XModel AssetXModel;
+asset XModelMesh AssetXModelMesh;
+asset Material AssetMaterial;
+asset MaterialTechniqueSet AssetTechniqueSet;
+asset GfxImage AssetImage;
+asset SndBank AssetSoundBank;
+asset GfxLightDef AssetLightDef;
+asset WeaponVariantDef AssetWeapon;
+asset SharedWeaponSounds AssetSharedWeaponSounds;
+asset WeaponAttachment AssetAttachment;
+asset WeaponAttachmentUnique AssetAttachmentUnique;
+asset WeaponCamo AssetWeaponCamo;
+asset FxEffectDef AssetFx;
+asset TagFxSet AssetTagFxSet;
+asset NewLensflareDef AssetNewLensflareDef;
+asset ImpactFx AssetImpactFx;
+asset SoundsImpactTable AssetSoundsImpactTable;
+asset RawFile AssetRawFile;
+asset StringTable AssetStringTable;
+asset ScriptParseTree AssetScript;
+asset KeyValuePairs AssetKeyValuePairs;
+asset TracerDef AssetTracer;
+asset SurfaceFxTable AssetSurfaceFxTable;
+asset SurfaceSoundDef AssetSurfaceSoundDef;
+asset EntityFxImpacts AssetEntityFxImpacts;
+asset EntitySoundImpacts AssetEntitySoundImpacts;
+asset ScriptBundle AssetScriptBundle;
+asset RumbleInfo AssetRumbleInfo;
+asset LightDescription AssetLightDescription;
+asset XCam AssetXCam;
+asset BGCache AssetBGCache;
+asset TextureCombo AssetTextureCombo;
+asset FlameTable AssetFlameTable;
+asset AttachmentCosmeticVariant AssetAttachmentCosmeticVariant;
+asset Objective AssetObjective;
+asset LaserDef AssetLaserDef;
+asset BeamDef AssetBeamDef;
+
+// Setup blocks
+block temp    XFILE_BLOCK_TEMP                default;
+block runtime XFILE_BLOCK_RUNTIME_VIRTUAL     default;
+block runtime XFILE_BLOCK_RUNTIME_PHYSICAL;
+block runtime XFILE_BLOCK_DELAY_VIRTUAL;
+block runtime XFILE_BLOCK_DELAY_PHYSICAL;
+block normal  XFILE_BLOCK_VIRTUAL             default;
+block normal  XFILE_BLOCK_PHYSICAL;
+block runtime XFILE_BLOCK_STREAMER_RESERVE;
+block runtime XFILE_BLOCK_STREAMER;
+block normal  XFILE_BLOCK_MEMMAPPED;
+
+// Asset commands
+#include "XAssets/PhysPreset.txt"
+#include "XAssets/PhysConstraints.txt"
+#include "XAssets/XAnimParts.txt"
+#include "XAssets/XModel.txt"
+#include "XAssets/XModelMesh.txt"
+#include "XAssets/Material.txt"
+#include "XAssets/MaterialTechniqueSet.txt"
+#include "XAssets/GfxImage.txt"
+#include "XAssets/SndBank.txt"
+#include "XAssets/GfxLightDef.txt"
+#include "XAssets/WeaponVariantDef.txt"
+#include "XAssets/SharedWeaponSounds.txt"
+#include "XAssets/WeaponAttachment.txt"
+#include "XAssets/WeaponAttachmentUnique.txt"
+#include "XAssets/WeaponCamo.txt"
+#include "XAssets/FxEffectDef.txt"
+#include "XAssets/TagFxSet.txt"
+#include "XAssets/NewLensflareDef.txt"
+#include "XAssets/ImpactFx.txt"
+#include "XAssets/SoundsImpactTable.txt"
+#include "XAssets/RawFile.txt"
+#include "XAssets/StringTable.txt"
+#include "XAssets/ScriptParseTree.txt"
+#include "XAssets/KeyValuePairs.txt"
+#include "XAssets/TracerDef.txt"
+#include "XAssets/SurfaceFxTable.txt"
+#include "XAssets/SurfaceSoundDef.txt"
+#include "XAssets/EntityFxImpacts.txt"
+#include "XAssets/EntitySoundImpacts.txt"
+#include "XAssets/ScriptBundle.txt"
+#include "XAssets/RumbleInfo.txt"
+#include "XAssets/LightDescription.txt"
+#include "XAssets/XCam.txt"
+#include "XAssets/BGCache.txt"
+#include "XAssets/TextureCombo.txt"
+#include "XAssets/FlameTable.txt"
+#include "XAssets/AttachmentCosmeticVariant.txt"
+#include "XAssets/Objective.txt"
+#include "XAssets/LaserDef.txt"
+#include "XAssets/BeamDef.txt"

@@ -1,0 +1,7 @@
+// =========================================
+// FlameTable
+// =========================================
+use FlameTable;
+set block XFILE_BLOCK_TEMP;
+set string name;
+set string unknown1F8;

@@ -19,6 +19,7 @@ enum class GameId : std::uint8_t
     T4,
     T5,
     T6,
+    T7,
 
     COUNT
 };
@@ -55,6 +56,7 @@ static constexpr const char* GameId_Names[]{
     "T4",
     "T5",
     "T6",
+    "T7",
 };
 static_assert(std::extent_v<decltype(GameId_Names)> == static_cast<unsigned>(GameId::COUNT));
 

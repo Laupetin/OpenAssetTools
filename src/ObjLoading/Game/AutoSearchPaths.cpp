@@ -8,6 +8,7 @@
 #include "T4/AutoSearchPathsT4.h"
 #include "T5/AutoSearchPathsT5.h"
 #include "T6/AutoSearchPathsT6.h"
+#include "T7/AutoSearchPathsT7.h"
 #include "Utils/StringUtils.h"
 
 #include <algorithm>
@@ -81,6 +82,7 @@ AutoSearchPaths* AutoSearchPaths::GetForGame(GameId gameId)
         new AutoSearchPathsT4(),
         new AutoSearchPathsT5(),
         new AutoSearchPathsT6(),
+        new AutoSearchPathsT7(),
     };
     static_assert(std::extent_v<decltype(autoSearchPaths)> == static_cast<unsigned>(GameId::COUNT));
     assert(static_cast<unsigned>(gameId) < static_cast<unsigned>(GameId::COUNT));

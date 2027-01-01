@@ -29,10 +29,18 @@ void ContentLoaderBase::LoadXString(const bool atStreamStart) const
 
     if (*varXString != nullptr)
     {
-        if (GetZonePointerType(*varXString) == ZonePointerType::FOLLOWING)
+        const auto zonePtrType = GetZonePointerType(*varXString);
+        if (zonePtrType == ZonePointerType::FOLLOWING || zonePtrType == ZonePointerType::INSERT)
         {
+            const char** toInsert = nullptr;
+            if (zonePtrType == ZonePointerType::INSERT)
+                toInsert = m_stream.InsertPointerNative<const char>();
+
             *varXString = m_stream.Alloc<const char>(1);
             m_stream.LoadNullTerminated(const_cast<char*>(*varXString));
+
+            if (toInsert)
+                *toInsert = *varXString;
         }
         else
         {
@@ -49,7 +57,9 @@ void ContentLoaderBase::LoadXStringArray(const bool atStreamStart, const size_t 
     if (atStreamStart)
         m_stream.Load<const char*>(varXString, count);
 #else
-    if (atStreamStart)
+    if (atStreamStart && m_stream.GetPointerBitCount() == 64u)
+        m_stream.Load<const char*>(varXString, count);
+    else if (atStreamStart)
     {
         const auto fill = m_stream.LoadWithFill(4u * count);
 

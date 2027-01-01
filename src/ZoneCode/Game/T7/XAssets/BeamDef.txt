@@ -1,0 +1,8 @@
+// =========================================
+// BeamDef
+// =========================================
+use BeamDef;
+set block XFILE_BLOCK_TEMP;
+set string name;
+set string unknown298;
+set string unknown2A0;

@@ -1,0 +1,66 @@
+// =========================================
+// SndBank
+// =========================================
+use SndBank;
+set reusable alias;
+set reusable aliasIndex;
+set reusable unknown40;
+set reusable unknown50;
+set reusable unknown60;
+set reusable unknown70;
+set reusable unknown220A8;
+set block XFILE_BLOCK_TEMP;
+set string name;
+set string unknown8;
+set string unknown10;
+set string unknown18;
+set count alias aliasCount;
+set count aliasIndex aliasCount;
+set count unknown40 unknown38Count;
+set allocalign unknown40 4;
+set count unknown50 unknown48Count;
+set count unknown60 unknown58Count;
+set allocalign unknown60 4;
+set count unknown70 unknown68Count;
+set allocalign unknown70 4;
+set count unknown220A8 unknown220A0Count;
+
+// SndAliasList
+use SndAliasList;
+set reusable head;
+set string name;
+set count head count;
+
+// SndAlias
+use SndAlias;
+set string name;
+set string unknown10;
+set string unknown18;
+set string unknown28;
+set string unknown40;
+set string unknown50;
+set string unknown60;
+
+// SndBankUnknown50
+use SndBankUnknown50;
+set reusable unknown60;
+set reusable unknown68;
+set count unknown60 256;
+set allocalign unknown60 32;
+set count unknown68 256;
+set allocalign unknown68 32;
+
+// SndBankUnknownSet
+set count SndBankUnknownSet::groups groupCount;
+
+// SndBankUnknownGroup
+set count SndBankUnknownGroup::entries entryCount;
+set allocalign SndBankUnknownGroup::entries 4;
+
+// SndBankUnknownSet
+use SndBankUnknownSet;
+set reusable groups;
+
+// SndBankUnknownGroup
+use SndBankUnknownGroup;
+set reusable entries;

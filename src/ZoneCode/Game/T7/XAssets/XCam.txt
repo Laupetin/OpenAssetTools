@@ -1,0 +1,33 @@
+// =========================================
+// XCam
+// =========================================
+use XCam;
+set reusable unknown48;
+set reusable unknown50;
+set reusable unknown58;
+set reusable unknown60;
+set reusable notify;
+set reusable notify78;
+set reusable notify88;
+set block XFILE_BLOCK_TEMP;
+set string name;
+set string unknown8;
+set count unknown50 unknown50Count;
+set count unknown58 unknown58Count * 16;
+set allocalign unknown58 4;
+set count unknown60 unknown60Count;
+set count notify notifyCount;
+set count notify78 notify78Count;
+set count notify88 notify88Count;
+
+// XCamUnknown48
+use XCamUnknown48;
+set reusable data;
+set count data count * 0x1C;
+set allocalign data 4;
+
+// XCamUnknown50
+use XCamUnknown50;
+set reusable data;
+set count data count * 0x30;
+set allocalign data 4;

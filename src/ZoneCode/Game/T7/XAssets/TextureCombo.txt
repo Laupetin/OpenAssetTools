@@ -1,0 +1,15 @@
+// =========================================
+// TextureCombo
+// =========================================
+use TextureCombo;
+set reusable entries;
+set block XFILE_BLOCK_TEMP;
+set string name;
+set count entries entryCount;
+
+// TextureComboEntry
+set count TextureComboEntry::materials materialCount;
+
+// TextureComboEntry
+use TextureComboEntry;
+set reusable materials;
